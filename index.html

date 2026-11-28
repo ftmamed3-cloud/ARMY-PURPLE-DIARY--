@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#6b46c1">
+  <title>ARMY Purple Diary 💜</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #fdfbf7;
+      --purple-main: #7c3aed;
+      --purple-dark: #4c1d95;
+      --purple-light: #ede9fe;
+      --washi-tape: rgba(167, 139, 250, 0.75);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body {
+      background: #2e1065;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      color: #2d2d2d;
+    }
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+      background-size: 20px 20px;
+      min-height: 100vh;
+      position: relative;
+      padding-bottom: 85px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.5);
+      overflow-x: hidden;
+    }
+    /* شاشة القفل بكلمة السر */
+    #lock-screen {
+      position: fixed; inset: 0; background: linear-gradient(135deg, #4c1d95, #7c3aed);
+      z-index: 9999; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; padding: 25px; text-align: center; color: white;
+    }
+    .lock-card {
+      background: rgba(255,255,255,0.12); backdrop-filter: blur(10px);
+      padding: 30px 20px; border-radius: 20px; border: 2px dashed #ddd6fe; width: 100%; max-width: 360px;
+    }
+    .lock-input {
+      width: 100%; padding: 12px; border-radius: 12px; border: none; margin: 15px 0;
+      text-align: center; font-size: 18px; font-weight: bold; outline: none;
+    }
+    .btn-purple {
+      background: #a78bfa; color: #2e1065; border: none; padding: 12px 25px;
+      border-radius: 12px; font-weight: 900; font-size: 16px; cursor: pointer; width: 100%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    /* الهيدر */
+    header {
+      background: var(--purple-main); color: white; padding: 18px; text-align: center;
+      border-bottom-left-radius: 25px; border-bottom-right-radius: 25px;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+    }
+    header h1 { font-size: 22px; font-weight: 900; }
+    /* بطاقات السكراب بوك */
+    .page { display: none; padding: 20px; animation: fadeIn 0.3s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    
+    .scrap-card {
+      background: white; border-radius: 12px; padding: 20px; margin-bottom: 22px;
+      position: relative; box-shadow: 3px 5px 15px rgba(0,0,0,0.08);
+      border: 1px solid #e2e8f0; transform: rotate(-1deg);
+    }
+    .scrap-card:nth-child(even) { transform: rotate(1deg); background: #faf5ff; }
+    /* شريط لاصق Washi Tape */
+    .washi {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+      width: 100px; height: 24px; background: var(--washi-tape);
+      background-image: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(255,255,255,0.3) 5px, rgba(255,255,255,0.3) 10px);
+    }
+    .quote-text { font-size: 17px; font-weight: 700; color: var(--purple-dark); line-height: 1.6; text-align: center; }
+    .en-hand { font-family: 'Caveat', cursive; font-size: 26px; color: var(--purple-main); display: block; margin-top: 8px; }
+    
+    /* بطاقات الأعضاء */
+    .member-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .member-box {
+      background: white; border: 2px solid #ddd6fe; border-radius: 15px; padding: 15px;
+      text-align: center; cursor: pointer; transition: 0.2s;
+    }
+    .member-box:active { transform: scale(0.95); background: var(--purple-light); }
+    .member-emoji { font-size: 32px; display: block; margin-bottom: 5px; }
+    
+    /* دفتر اليوميات */
+    textarea {
+      width: 100%; height: 220px; border: 2px dashed #a78bfa; border-radius: 15px;
+      padding: 15px; font-size: 16px; background: rgba(255,255,255,0.8); resize: none; outline: none;
+    }
+    /* الاختبار */
+    .quiz-opt {
+      display: block; width: 100%; padding: 12px; margin: 8px 0; border-radius: 10px;
+      border: 2px solid #ddd6fe; background: white; font-weight: bold; cursor: pointer; text-align: right;
+    }
+    /* شريط التنقل السفلي */
+    nav {
+      position: fixed; bottom: 0; width: 100%; max-width: 480px; background: white;
+      display: flex; justify-content: space-around; padding: 10px 5px;
+      border-top: 2px solid #ede9fe; box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
+    }
+    nav button {
+      background: none; border: none; color: #64748b; font-size: 12px; font-weight: bold;
+      display: flex; flex-direction: column; align-items: center; cursor: pointer;
+    }
+    nav button.active { color: var(--purple-main); transform: scale(1.08); }
+    nav button span { font-size: 20px; margin-bottom: 2px; }
+  </style>
+</head>
+<body>
+
+  <!-- شاشة قفل التطبيق بكود التفعيل -->
+  <div id="lock-screen">
+    <div class="lock-card">
+      <div style="font-size: 45px;">💜📔✨</div>
+      <h2 style="margin: 10px 0;">ARMY Purple Diary</h2>
+      <p style="font-size: 14px; color: #ede9fe;">أدخل كود التفعيل الخاص بنسختك لفتح الدفتر</p>
+      <input type="text" id="pass-input" class="lock-input" placeholder="اكتب الكود هنا...">
+      <button class="btn-purple" onclick="unlockApp()">فتح الدفتر 🔓</button>
+      <p id="err-msg" style="color: #fca5a5; font-size: 13px; margin-top: 10px;"></p>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <header>
+      <h1>💜 ARMY Purple Diary ✨</h1>
+      <p style="font-size: 12px; opacity: 0.9;">دفترك الخاص لعالم البنفسج والإلهام</p>
+    </header>
+
+    <!-- الصفحة 1: جرعة سعادة -->
+    <div id="p1" class="page active">
+      <div class="scrap-card">
+        <div class="washi"></div>
+        <p class="quote-text">"لا تدع الأشياء الصغيرة تُفسد سعادتك.. تذكر دائماً أن تحب نفسك أولاً."</p>
+        <span class="en-hand">Love Yourself, Speak Yourself 💜</span>
+      </div>
+      <div class="scrap-card">
+        <div class="washi"></div>
+        <p class="quote-text">"البنفسجي هو آخر ألوان قوس قزح، ويعني أنني سأثق بك وأحبك لوقت طويل."</p>
+        <span class="en-hand">I Purple You Forever ✨</span>
+      </div>
+      <div class="scrap-card" style="text-align:center;">
+        <div class="washi"></div>
+        <p style="font-weight:bold; color:#6b46c1; margin-bottom:10px;">اضغط للحصول على رسالة حظ اليوم 💌</p>
+        <button class="btn-purple" onclick="newLuck()">اسحب بطاقتك البنفسجية 🎴</button>
+        <p id="luck-res" style="margin-top:15px; font-weight:bold; color:#4c1d95;"></p>
+      </div>
+    </div>
+
+    <!-- الصفحة 2: الأعضاء -->
+    <div id="p2" class="page">
+      <h3 style="margin-bottom:15px; color:#4c1d95; text-align:center;">اضغط على الرمز لقراءة رسالة ملهمة 🌟</h3>
+      <div class="member-grid">
+        <div class="member-box" onclick="showMsg('RM 🐨: حتى لو لم تكن مثالياً، أنت نسخة نادرة ومميزة في هذا العالم.')"><span class="member-emoji">🐨</span><b>RM</b></div>
+        <div class="member-box" onclick="showMsg('Jin 🐹: جهدك وتعبك اليومي لا يعرفه إلا أنت، فكن فخوراً بنفسك دائماً.')"><span class="member-emoji">🐹</span><b>Jin</b></div>
+        <div class="member-box" onclick="showMsg('Suga 🐱: لا بأس إن لم يكن لديك حلم كبير الآن، المهم أن تكون سعيداً.')"><span class="member-emoji">🐱</span><b>Suga</b></div>
+        <div class="member-box" onclick="showMsg('J-Hope 🐿️: أنت أمل وشمس تشرق في حياة من حولك، ابتسم!')"><span class="member-emoji">🐿️</span><b>J-Hope</b></div>
+        <div class="member-box" onclick="showMsg('Jimin 🐥: مهما واجهت من صعوبات، تذكر أن هناك من يدعمك دائماً.')"><span class="member-emoji">🐥</span><b>Jimin</b></div>
+        <div class="member-box" onclick="showMsg('V 🐻: أرجو أن يكون يومك مليئاً باللحظات الدافئة والبنفسجية.')"><span class="member-emoji">🐻</span><b>V</b></div>
+        <div class="member-box" style="grid-column: span 2;" onclick="showMsg('Jungkook 🐰: العيش بدون شغف يشبه الموت، ابحث عما تحبه وانطلق!')"><span class="member-emoji">🐰</span><b>Jungkook</b></div>
+      </div>
+      <div id="member-msg-box" class="scrap-card" style="margin-top:20px; display:none;">
+        <div class="washi"></div>
+        <p id="member-text" class="quote-text"></p>
+      </div>
+    </div>
+
+    <!-- الصفحة 3: مساحتي الخاصة -->
+    <div id="p3" class="page">
+      <div class="scrap-card">
+        <div class="washi"></div>
+        <h3 style="color:#4c1d95; margin-bottom:10px;">✍️ مذكراتي وأمنياتي</h3>
+        <p style="font-size:13px; color:#64748b; margin-bottom:10px;">اكتب أفكارك هنا، وسيتم حفظها تلقائياً في هاتفك:</p>
+        <textarea id="diary-text" placeholder="اكتب يومياتك أو رسالتك هنا... 💜"></textarea>
+        <button class="btn-purple" style="margin-top:10px;" onclick="saveDiary()">حفظ في الدفتر 💾</button>
+        <p id="save-status" style="color:green; font-size:13px; margin-top:8px; text-align:center;"></p>
+      </div>
+    </div>
+
+    <!-- الصفحة 4: تحدي الآرمي -->
+    <div id="p4" class="page">
+      <div class="scrap-card">
+        <div class="washi"></div>
+        <h3 style="color:#4c1d95; margin-bottom:15px;">🎯 اختبار الآرمي السريع</h3>
+        <p style="font-weight:bold; margin-bottom:10px;">1. ما هو اللون الذي يرمز للحب والثقة بين الفرقة والآرمي؟</p>
+        <button class="quiz-opt" onclick="checkAns(this, true)">💜 اللون البنفسجي (Purple)</button>
+        <button class="quiz-opt" onclick="checkAns(this, false)">💙 اللون الأزرق (Blue)</button>
+        
+        <p style="font-weight:bold; margin:15px 0 10px;">2. في أي عام انطلقت الفرقة رسمياً؟</p>
+        <button class="quiz-opt" onclick="checkAns(this, false)">📅 عام 2015</button>
